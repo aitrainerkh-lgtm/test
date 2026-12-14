@@ -1,0 +1,75 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #fafaf7; overflow: hidden; color: #121417; font-family: "Inter", sans-serif; }
+    .h4-hdr { position: absolute; left: 120px; top: 92px; display: flex; align-items: center; gap: 36px; }
+    #h4-num { width: 132px; height: 132px; border-radius: 8px; background: #ffc930; display: flex; align-items: center; justify-content: center; font-family: "Archivo Black", sans-serif; font-size: 96px; }
+    #h4-title { font-family: "Archivo Black", sans-serif; font-size: 84px; letter-spacing: -0.02em; white-space: nowrap; }
+    .h4-w { display: inline-block; }
+    .h4-card { position: absolute; top: 290px; height: 520px; background: #ffffff; border-radius: 20px; box-shadow: 0 14px 34px rgba(18,20,23,0.12); }
+    #h4-rep { left: 120px; width: 880px; }
+    #h4-src { left: 1080px; width: 720px; }
+    .h4-head { position: absolute; left: 56px; top: 44px; font-size: 44px; font-weight: 800; white-space: nowrap; }
+    .h4-row { position: absolute; left: 56px; right: 56px; display: flex; justify-content: space-between; align-items: center; font-size: 46px; font-weight: 600; height: 80px; }
+    .h4-row b { font-weight: 800; }
+    #h4-rr1 { top: 150px; } #h4-rr2 { top: 250px; } #h4-rr3 { top: 350px; }
+    #h4-slot { position: relative; display: inline-block; width: 230px; height: 64px; overflow: hidden; }
+    #h4-sreel { position: absolute; right: 0; top: 0; text-align: right; }
+    #h4-sreel span { display: block; height: 64px; line-height: 64px; font-weight: 800; }
+    #h4-ring { position: absolute; left: 694px; top: 428px; width: 270px; height: 104px; overflow: visible; }
+    #h4-check { position: absolute; left: 998px; top: 438px; width: 84px; height: 84px; border-radius: 42px; background: #1e8e5a; display: flex; align-items: center; justify-content: center; }
+    .h4-srow { position: absolute; left: 56px; right: 56px; display: flex; justify-content: space-between; font-size: 42px; font-weight: 600; height: 70px; align-items: center; }
+    #h4-s1 { top: 140px; } #h4-s2 { top: 210px; } #h4-s3 { top: 280px; }
+    #h4-sdiv { position: absolute; left: 56px; right: 56px; top: 364px; height: 4px; background: #121417; }
+    #h4-stot { top: 386px; font-weight: 800; isolation: isolate; }
+    #h4-shl { position: absolute; left: -16px; right: -16px; top: 0; bottom: 0; background: #ffc930; border-radius: 6px; z-index: -1; transform-origin: left center; }
+    #h4-line { position: absolute; left: 120px; top: 872px; font-size: 64px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
+    .h4-lw { display: inline-block; }
+    #h4-iris { position: absolute; inset: 0; background: #ffc930; clip-path: circle(0% at 1040px 480px); }
+  </style>
+  <div id="root" data-composition-id="habit4" data-width="1920" data-height="1080">
+    <div class="h4-hdr">
+      <div id="h4-num">4</div>
+      <div id="h4-title"><span class="h4-w">Check</span> <span class="h4-w">every</span> <span class="h4-w">number</span></div>
+    </div>
+    <div class="h4-card" id="h4-rep">
+      <div class="h4-head">Weekly Sales Report · Draft 3</div>
+      <div class="h4-row" id="h4-rr1"><span>Total sales</span><span id="h4-slot"><span id="h4-sreel"><span style="color:#e8492f">$48,200</span><span>$46,800</span></span></span></div>
+      <div class="h4-row" id="h4-rr2"><span>New customers</span><b>12</b></div>
+      <div class="h4-row" id="h4-rr3"><span>Top product</span><b>Product A</b></div>
+    </div>
+    <svg id="h4-ring" viewBox="0 0 270 104"><ellipse id="h4-ell" cx="135" cy="52" rx="128" ry="46" fill="none" stroke="#e8492f" stroke-width="7" stroke-dasharray="560" stroke-dashoffset="560" /></svg>
+    <div id="h4-check"><svg width="48" height="48" viewBox="0 0 48 48"><path d="M10 25 L20 35 L38 14" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+    <div class="h4-card" id="h4-src">
+      <div class="h4-head">Source data</div>
+      <div class="h4-srow" id="h4-s1"><span>Shop 1</span><span>$18,500</span></div>
+      <div class="h4-srow" id="h4-s2"><span>Shop 2</span><span>$15,900</span></div>
+      <div class="h4-srow" id="h4-s3"><span>Shop 3</span><span>$12,400</span></div>
+      <div id="h4-sdiv"></div>
+      <div class="h4-srow" id="h4-stot"><span id="h4-shl"></span><span>Total</span><span>$46,800</span></div>
+    </div>
+    <div id="h4-line">
+      <span class="h4-lw">AI</span> <span class="h4-lw">can</span> <span class="h4-lw">be</span> <span class="h4-lw">wrong.</span> <span class="h4-lw">You</span> <span class="h4-lw">are</span> <span class="h4-lw">the</span> <span class="h4-lw">editor.</span>
+    </div>
+    <div id="h4-iris"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#h4-num", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.6)" }, 0.15);
+    tl.fromTo("#h4-title .h4-w", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, stagger: 0.08, ease: "power2.out" }, 0.3);
+    tl.fromTo("#h4-rep", { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "expo.out" }, 0.35);
+    tl.fromTo("#h4-src", { x: 80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "expo.out" }, 0.5);
+    // the wrong number is circled
+    tl.fromTo("#h4-ell", { strokeDashoffset: 560 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, 1.4);
+    // the source total is highlighted
+    tl.fromTo("#h4-shl", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power2.inOut" }, 2.0);
+    // corrected
+    tl.fromTo("#h4-sreel", { y: 0 }, { y: -64, duration: 0.35, ease: "power3.inOut" }, 2.8);
+    tl.to("#h4-ring", { opacity: 0, duration: 0.2, ease: "power2.in" }, 2.8);
+    tl.fromTo("#h4-check", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(2)" }, 2.9);
+    // the rule
+    tl.fromTo("#h4-line .h4-lw", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, stagger: 0.08, ease: "power2.out" }, 3.5);
+    // iris to yellow from the check
+    tl.fromTo("#h4-iris", { clipPath: "circle(0% at 1040px 480px)" }, { clipPath: "circle(130% at 1040px 480px)", duration: 0.42, ease: "power3.in" }, 7.06);
+    window.__timelines["habit4"] = tl;
+  </script>
+</template>

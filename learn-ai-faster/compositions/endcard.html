@@ -1,0 +1,32 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #fafaf7; overflow: hidden; color: #121417; font-family: "Inter", sans-serif; }
+    #ec-lock { position: absolute; left: 50%; top: 300px; display: flex; align-items: center; gap: 52px; transform: translateX(-50%); }
+    #ec-sq { width: 210px; height: 210px; border-radius: 44px; background: #5b3df5; color: #ffffff; display: flex; align-items: center; justify-content: center; font-family: "Archivo Black", sans-serif; font-size: 104px; letter-spacing: -0.02em; flex: none; }
+    #ec-word { font-family: "Archivo Black", sans-serif; font-size: 132px; letter-spacing: -0.03em; white-space: nowrap; }
+    .ec-c { display: inline-block; white-space: pre; }
+    #ec-tag { position: absolute; left: 0; right: 0; top: 610px; text-align: center; font-size: 60px; font-weight: 800; color: #121417; }
+    #ec-tools { position: absolute; left: 0; right: 0; top: 712px; text-align: center; font-size: 44px; font-weight: 600; color: #4a505a; }
+    #ec-rule { position: absolute; left: 760px; top: 572px; width: 400px; height: 8px; background: #ffc930; border-radius: 4px; transform-origin: center center; }
+  </style>
+  <div id="root" data-composition-id="endcard" data-width="1920" data-height="1080">
+    <div id="ec-lock">
+      <div id="ec-sq"><span id="ec-sqt">AI</span></div>
+      <div id="ec-word"><span class="ec-c">A</span><span class="ec-c">I</span><span class="ec-c"> </span><span class="ec-c">F</span><span class="ec-c">o</span><span class="ec-c">r</span><span class="ec-c"> </span><span class="ec-c">B</span><span class="ec-c">u</span><span class="ec-c">s</span><span class="ec-c">i</span><span class="ec-c">n</span><span class="ec-c">e</span><span class="ec-c">s</span><span class="ec-c">s</span></div>
+    </div>
+    <div id="ec-rule"></div>
+    <div id="ec-tag" data-var-text="tagline">Practical AI training for your team</div>
+    <div id="ec-tools">Learn with ChatGPT, Claude, Gemini and Grok</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // the mark stamps in
+    tl.fromTo("#ec-sq", { scale: 1.6, opacity: 0, rotation: -8 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.45, ease: "expo.out" }, 0.0);
+    // the name types in
+    tl.fromTo(".ec-c", { opacity: 0.0, filter: "blur(4px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, stagger: 0.045, ease: "power2.out" }, 0.45);
+    tl.fromTo("#ec-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, 1.2);
+    tl.fromTo("#ec-tag", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 1.4);
+    tl.fromTo("#ec-tools", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 1.9);
+    window.__timelines["endcard"] = tl;
+  </script>
+</template>
