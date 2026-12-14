@@ -1,0 +1,56 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #fafaf7; overflow: hidden; color: #121417; font-family: "Inter", sans-serif; }
+    .h1-hdr { position: absolute; left: 120px; top: 92px; display: flex; align-items: center; gap: 36px; }
+    #h1-num { width: 132px; height: 132px; border-radius: 8px; background: #ffc930; display: flex; align-items: center; justify-content: center; font-family: "Archivo Black", sans-serif; font-size: 96px; }
+    #h1-title { font-family: "Archivo Black", sans-serif; font-size: 84px; letter-spacing: -0.02em; white-space: nowrap; }
+    .h1-w { display: inline-block; }
+    #h1-card { position: absolute; left: 120px; top: 300px; width: 1000px; height: 640px; background: #ffffff; border-radius: 18px; box-shadow: 0 14px 34px rgba(18,20,23,0.12); }
+    #h1-cardhead { position: absolute; left: 56px; top: 44px; font-size: 44px; font-weight: 800; }
+    .h1-row { position: absolute; left: 56px; width: 888px; height: 112px; display: flex; align-items: center; gap: 36px; font-size: 48px; font-weight: 600; }
+    .h1-box { width: 48px; height: 48px; border: 5px solid #121417; border-radius: 8px; flex: none; }
+    .h1-txt { position: relative; isolation: isolate; }
+    #h1-hl { position: absolute; left: -14px; right: -14px; top: 6%; bottom: 0%; background: #ffc930; z-index: -1; transform-origin: left center; }
+    #h1-r1 { top: 140px; } #h1-r2 { top: 252px; } #h1-r3 { top: 364px; } #h1-r4 { top: 476px; }
+    #h1-side { position: absolute; left: 1230px; top: 470px; font-family: "Archivo Black", sans-serif; font-size: 72px; line-height: 1.15; letter-spacing: -0.02em; }
+    .h1-sl { display: block; white-space: nowrap; }
+    #h1-grow { position: absolute; inset: 0; background: #0e3b34; clip-path: inset(664px 800px 304px 120px round 18px); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="habit1" data-width="1920" data-height="1080">
+    <div class="h1-hdr">
+      <div id="h1-num">1</div>
+      <div id="h1-title"><span class="h1-w">Start</span> <span class="h1-w">with</span> <span class="h1-w">one</span> <span class="h1-w">real</span> <span class="h1-w">task</span></div>
+    </div>
+    <div id="h1-card">
+      <div id="h1-cardhead">My work this week</div>
+      <div class="h1-row" id="h1-r1"><div class="h1-box"></div><div class="h1-txt">Reply to customer emails</div></div>
+      <div class="h1-row" id="h1-r2"><div class="h1-box"></div><div class="h1-txt">Write meeting notes</div></div>
+      <div class="h1-row" id="h1-r3"><div class="h1-box"></div><div class="h1-txt"><span id="h1-hl"></span>Weekly sales report</div></div>
+      <div class="h1-row" id="h1-r4"><div class="h1-box"></div><div class="h1-txt">Draft a job post</div></div>
+    </div>
+    <div id="h1-side">
+      <span class="h1-sl" id="h1-s1">Not theory.</span>
+      <span class="h1-sl" id="h1-s2">Your own work.</span>
+    </div>
+    <div id="h1-grow"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#h1-num", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.6)" }, 0.15);
+    tl.fromTo("#h1-title .h1-w", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, stagger: 0.08, ease: "power2.out" }, 0.3);
+    tl.fromTo("#h1-card", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "expo.out" }, 0.6);
+    tl.fromTo(".h1-row", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.08, ease: "expo.out" }, 0.9);
+    // highlighter picks the task
+    tl.fromTo("#h1-hl", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power2.inOut" }, 2.0);
+    tl.to("#h1-r1, #h1-r2, #h1-r4", { opacity: 0.22, duration: 0.4, ease: "power2.out" }, 2.7);
+    tl.fromTo("#h1-r3", { scale: 1 }, { scale: 1.06, duration: 0.5, ease: "expo.out", transformOrigin: "left center" }, 2.7);
+    // side line, grey to ink per line
+    tl.fromTo("#h1-s1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 3.4);
+    tl.fromTo("#h1-s2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 4.1);
+    // the chosen row grows into the next world
+    tl.to("#h1-card, #h1-side, .h1-hdr", { filter: "blur(14px)", opacity: 0.4, duration: 0.35, ease: "power2.in" }, 7.4);
+    tl.fromTo("#h1-grow", { opacity: 0 }, { opacity: 1, duration: 0.01, ease: "none" }, 7.38);
+    tl.fromTo("#h1-grow", { clipPath: "inset(664px 800px 304px 120px round 18px)" }, { clipPath: "inset(0px 0px 0px 0px round 0px)", duration: 0.6, ease: "power2.inOut" }, 7.38);
+    window.__timelines["habit1"] = tl;
+  </script>
+</template>

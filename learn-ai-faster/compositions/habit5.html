@@ -1,0 +1,86 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #ffc930; overflow: hidden; color: #121417; font-family: "Inter", sans-serif; }
+    .h5-hdr { position: absolute; left: 120px; top: 92px; display: flex; align-items: center; gap: 36px; }
+    #h5-num { width: 132px; height: 132px; border-radius: 8px; background: #121417; color: #ffc930; display: flex; align-items: center; justify-content: center; font-family: "Archivo Black", sans-serif; font-size: 96px; }
+    #h5-title { font-family: "Archivo Black", sans-serif; font-size: 84px; letter-spacing: -0.02em; white-space: nowrap; }
+    .h5-w { display: inline-block; }
+    #h5-cal { position: absolute; left: 120px; top: 300px; width: 1210px; height: 474px; }
+    .h5-cell { position: absolute; width: 112px; height: 150px; background: #fffdf5; border-radius: 10px; }
+    .h5-d { position: absolute; left: 14px; top: 10px; font-size: 30px; font-weight: 700; color: #6a707a; }
+    .h5-tick { position: absolute; left: 22px; top: 52px; width: 68px; height: 68px; }
+    .h5-tick path { fill: none; stroke: #121417; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+    #h5-count { position: absolute; left: 1420px; top: 300px; }
+    #h5-day { font-size: 56px; font-weight: 800; }
+    #h5-n { font-family: "Archivo Black", sans-serif; font-size: 220px; line-height: 1; letter-spacing: -0.03em; }
+    #h5-min { font-size: 40px; font-weight: 700; margin-top: 16px; white-space: nowrap; }
+    #h5-line { position: absolute; left: 120px; top: 872px; font-size: 64px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
+    .h5-lw { display: inline-block; }
+    #h5-grow { position: absolute; inset: 0; background: #121417; clip-path: inset(624px 590px 306px 1218px round 10px); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="habit5" data-width="1920" data-height="1080">
+    <div class="h5-hdr">
+      <div id="h5-num">5</div>
+      <div id="h5-title"><span class="h5-w">Practice</span> <span class="h5-w">15</span> <span class="h5-w">minutes</span> <span class="h5-w">a</span> <span class="h5-w">day</span></div>
+    </div>
+    <div id="h5-cal">
+      <div class="h5-cell" id="h5-c1" style="left:0px;top:0px"><span class="h5-d">1</span><svg class="h5-tick" viewBox="0 0 48 48"><path d="M10 25 L20 35 L38 14" /></svg></div>
+      <div class="h5-cell" id="h5-c2" style="left:122px;top:0px"><span class="h5-d">2</span><svg class="h5-tick" viewBox="0 0 48 48"><path d="M10 25 L20 35 L38 14" /></svg></div>
+      <div class="h5-cell" id="h5-c3" style="left:244px;top:0px"><span class="h5-d">3</span><svg class="h5-tick" viewBox="0 0 48 48"><path d="M10 25 L20 35 L38 14" /></svg></div>
+      <div class="h5-cell" id="h5-c4" style="left:366px;top:0px"><span class="h5-d">4</span><svg class="h5-tick" viewBox="0 0 48 48"><path d="M10 25 L20 35 L38 14" /></svg></div>
+      <div class="h5-cell" id="h5-c5" style="left:488px;top:0px"><span class="h5-d">5</span><svg class="h5-tick" viewBox="0 0 48 48"><path d="M10 25 L20 35 L38 14" /></svg></div>
+      <div class="h5-cell" id="h5-c6" style="left:610px;top:0px"><span class="h5-d">6</span><svg class="h5-tick" viewBox="0 0 48 48"><path d="M10 25 L20 35 L38 14" /></svg></div>
+      <div class="h5-cell" id="h5-c7" style="left:732px;top:0px"><span class="h5-d">7</span><svg class="h5-tick" viewBox="0 0 48 48"><path d="M10 25 L20 35 L38 14" /></svg></div>
+      <div class="h5-cell" id="h5-c8" style="left:854px;top:0px"><span class="h5-d">8</span><svg class="h5-tick" viewBox="0 0 48 48"><path d="M10 25 L20 35 L38 14" /></svg></div>
+      <div class="h5-cell" id="h5-c9" style="left:976px;top:0px"><span class="h5-d">9</span><svg class="h5-tick" viewBox="0 0 48 48"><path d="M10 25 L20 35 L38 14" /></svg></div>
+      <div class="h5-cell" id="h5-c10" style="left:1098px;top:0px"><span class="h5-d">10</span><svg class="h5-tick" viewBox="0 0 48 48"><path d="M10 25 L20 35 L38 14" /></svg></div>
+      <div class="h5-cell" id="h5-c11" style="left:0px;top:162px"><span class="h5-d">11</span><svg class="h5-tick" viewBox="0 0 48 48"><path d="M10 25 L20 35 L38 14" /></svg></div>
+      <div class="h5-cell" id="h5-c12" style="left:122px;top:162px"><span class="h5-d">12</span><svg class="h5-tick" viewBox="0 0 48 48"><path d="M10 25 L20 35 L38 14" /></svg></div>
+      <div class="h5-cell" id="h5-c13" style="left:244px;top:162px"><span class="h5-d">13</span><svg class="h5-tick" viewBox="0 0 48 48"><path d="M10 25 L20 35 L38 14" /></svg></div>
+      <div class="h5-cell" id="h5-c14" style="left:366px;top:162px"><span class="h5-d">14</span><svg class="h5-tick" viewBox="0 0 48 48"><path d="M10 25 L20 35 L38 14" /></svg></div>
+      <div class="h5-cell" id="h5-c15" style="left:488px;top:162px"><span class="h5-d">15</span><svg class="h5-tick" viewBox="0 0 48 48"><path d="M10 25 L20 35 L38 14" /></svg></div>
+      <div class="h5-cell" id="h5-c16" style="left:610px;top:162px"><span class="h5-d">16</span><svg class="h5-tick" viewBox="0 0 48 48"><path d="M10 25 L20 35 L38 14" /></svg></div>
+      <div class="h5-cell" id="h5-c17" style="left:732px;top:162px"><span class="h5-d">17</span><svg class="h5-tick" viewBox="0 0 48 48"><path d="M10 25 L20 35 L38 14" /></svg></div>
+      <div class="h5-cell" id="h5-c18" style="left:854px;top:162px"><span class="h5-d">18</span><svg class="h5-tick" viewBox="0 0 48 48"><path d="M10 25 L20 35 L38 14" /></svg></div>
+      <div class="h5-cell" id="h5-c19" style="left:976px;top:162px"><span class="h5-d">19</span><svg class="h5-tick" viewBox="0 0 48 48"><path d="M10 25 L20 35 L38 14" /></svg></div>
+      <div class="h5-cell" id="h5-c20" style="left:1098px;top:162px"><span class="h5-d">20</span><svg class="h5-tick" viewBox="0 0 48 48"><path d="M10 25 L20 35 L38 14" /></svg></div>
+      <div class="h5-cell" id="h5-c21" style="left:0px;top:324px"><span class="h5-d">21</span><svg class="h5-tick" viewBox="0 0 48 48"><path d="M10 25 L20 35 L38 14" /></svg></div>
+      <div class="h5-cell" id="h5-c22" style="left:122px;top:324px"><span class="h5-d">22</span><svg class="h5-tick" viewBox="0 0 48 48"><path d="M10 25 L20 35 L38 14" /></svg></div>
+      <div class="h5-cell" id="h5-c23" style="left:244px;top:324px"><span class="h5-d">23</span><svg class="h5-tick" viewBox="0 0 48 48"><path d="M10 25 L20 35 L38 14" /></svg></div>
+      <div class="h5-cell" id="h5-c24" style="left:366px;top:324px"><span class="h5-d">24</span><svg class="h5-tick" viewBox="0 0 48 48"><path d="M10 25 L20 35 L38 14" /></svg></div>
+      <div class="h5-cell" id="h5-c25" style="left:488px;top:324px"><span class="h5-d">25</span><svg class="h5-tick" viewBox="0 0 48 48"><path d="M10 25 L20 35 L38 14" /></svg></div>
+      <div class="h5-cell" id="h5-c26" style="left:610px;top:324px"><span class="h5-d">26</span><svg class="h5-tick" viewBox="0 0 48 48"><path d="M10 25 L20 35 L38 14" /></svg></div>
+      <div class="h5-cell" id="h5-c27" style="left:732px;top:324px"><span class="h5-d">27</span><svg class="h5-tick" viewBox="0 0 48 48"><path d="M10 25 L20 35 L38 14" /></svg></div>
+      <div class="h5-cell" id="h5-c28" style="left:854px;top:324px"><span class="h5-d">28</span><svg class="h5-tick" viewBox="0 0 48 48"><path d="M10 25 L20 35 L38 14" /></svg></div>
+      <div class="h5-cell" id="h5-c29" style="left:976px;top:324px"><span class="h5-d">29</span><svg class="h5-tick" viewBox="0 0 48 48"><path d="M10 25 L20 35 L38 14" /></svg></div>
+      <div class="h5-cell" id="h5-c30" style="left:1098px;top:324px"><span class="h5-d">30</span><svg class="h5-tick" viewBox="0 0 48 48"><path d="M10 25 L20 35 L38 14" /></svg></div>
+    </div>
+    <div id="h5-count">
+      <div id="h5-day">Day</div>
+      <div id="h5-n">1</div>
+      <div id="h5-min">15 min with AI</div>
+    </div>
+    <div id="h5-line">
+      <span class="h5-lw">Small</span> <span class="h5-lw">daily</span> <span class="h5-lw">practice</span> <span class="h5-lw">beats</span> <span class="h5-lw">one</span> <span class="h5-lw">long</span> <span class="h5-lw">course.</span>
+    </div>
+    <div id="h5-grow"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#h5-num", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.6)" }, 0.15);
+    tl.fromTo("#h5-title .h5-w", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, stagger: 0.08, ease: "power2.out" }, 0.3);
+    tl.fromTo(".h5-cell", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.35, stagger: 0.012, ease: "expo.out" }, 0.4);
+    tl.fromTo("#h5-count", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 0.6);
+    // one day at a time
+    tl.fromTo(".h5-cell", { backgroundColor: "#fffdf5" }, { backgroundColor: "#ffffff", duration: 0.08, stagger: 0.1, ease: "none" }, 1.0);
+    tl.fromTo(".h5-tick", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.18, stagger: 0.1, ease: "back.out(2)" }, 1.0);
+    const counter = { v: 1 };
+    const nEl = document.getElementById("h5-n");
+    tl.fromTo(counter, { v: 1 }, { v: 30, duration: 2.9, ease: "none", onUpdate: () => { nEl.textContent = String(Math.round(counter.v)); } }, 1.0);
+    tl.fromTo("#h5-line .h5-lw", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, stagger: 0.08, ease: "power2.out" }, 4.3);
+    // day 30 grows into the ink world
+    tl.fromTo("#h5-grow", { opacity: 0 }, { opacity: 1, duration: 0.01, ease: "none" }, 7.98);
+    tl.fromTo("#h5-grow", { clipPath: "inset(624px 590px 306px 1218px round 10px)" }, { clipPath: "inset(0px 0px 0px 0px round 0px)", duration: 0.5, ease: "power2.inOut" }, 7.98);
+    window.__timelines["habit5"] = tl;
+  </script>
+</template>

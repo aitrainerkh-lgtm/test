@@ -1,0 +1,70 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #e9edf2; overflow: hidden; color: #121417; font-family: "Inter", sans-serif; }
+    .h3-hdr { position: absolute; left: 120px; top: 92px; display: flex; align-items: center; gap: 36px; }
+    #h3-num { width: 132px; height: 132px; border-radius: 8px; background: #ffc930; display: flex; align-items: center; justify-content: center; font-family: "Archivo Black", sans-serif; font-size: 96px; }
+    #h3-title { font-family: "Archivo Black", sans-serif; font-size: 84px; letter-spacing: -0.02em; white-space: nowrap; }
+    .h3-w { display: inline-block; }
+    .h3-msg { position: absolute; left: 120px; width: 700px; background: #121417; color: #ffffff; font-size: 48px; font-weight: 600; line-height: 1.25; padding: 30px 40px; border-radius: 28px 28px 28px 6px; }
+    #h3-m1 { top: 360px; }
+    #h3-m2 { top: 560px; }
+    .h3-you { font-size: 30px; font-weight: 700; color: #ffc930; display: block; margin-bottom: 8px; }
+    #h3-doc { position: absolute; left: 900px; top: 290px; width: 900px; height: 700px; background: #ffffff; border-radius: 20px; box-shadow: 0 14px 34px rgba(18,20,23,0.12); overflow: hidden; }
+    #h3-dhead { position: absolute; left: 56px; top: 48px; font-size: 46px; font-weight: 800; white-space: nowrap; }
+    #h3-ver { position: absolute; right: 56px; top: 44px; width: 210px; height: 64px; border-radius: 8px; background: #121417; color: #ffffff; overflow: hidden; }
+    #h3-vreel { position: absolute; left: 0; top: 0; width: 100%; }
+    #h3-vreel span { display: flex; align-items: center; justify-content: center; height: 64px; font-size: 34px; font-weight: 800; }
+    .h3-ln { position: absolute; left: 56px; height: 20px; border-radius: 10px; background: #cfd5dc; transform-origin: left center; }
+    #h3-tbl { position: absolute; left: 56px; top: 380px; width: 788px; height: 170px; border: 4px solid #121417; border-radius: 6px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
+    #h3-tbl div { border-right: 2px solid #cfd5dc; border-bottom: 2px solid #cfd5dc; }
+    #h3-tbl div.hd { background: #121417; }
+    #h3-act { position: absolute; left: 56px; top: 584px; font-size: 40px; font-weight: 800; white-space: nowrap; padding: 10px 18px; background: #ffc930; border-radius: 6px; }
+    #h3-wipe { position: absolute; inset: 0; background: #fafaf7; }
+  </style>
+  <div id="root" data-composition-id="habit3" data-width="1920" data-height="1080">
+    <div class="h3-hdr">
+      <div id="h3-num">3</div>
+      <div id="h3-title"><span class="h3-w">Improve</span> <span class="h3-w">it.</span> <span class="h3-w">Don't</span> <span class="h3-w">restart.</span></div>
+    </div>
+    <div class="h3-msg" id="h3-m1"><span class="h3-you">You</span>Make it shorter.</div>
+    <div class="h3-msg" id="h3-m2"><span class="h3-you">You</span>Add one action for next week.</div>
+    <div id="h3-doc">
+      <div id="h3-dhead">Weekly Sales Report</div>
+      <div id="h3-ver"><div id="h3-vreel"><span>Draft 1</span><span>Draft 2</span><span>Draft 3</span></div></div>
+      <div class="h3-ln" id="h3-l0" style="top:160px;width:760px"></div>
+      <div class="h3-ln" id="h3-l1" style="top:204px;width:700px"></div>
+      <div class="h3-ln" id="h3-l2" style="top:248px;width:780px"></div>
+      <div class="h3-ln" id="h3-l3" style="top:292px;width:620px"></div>
+      <div class="h3-ln" id="h3-l4" style="top:336px;width:740px"></div>
+      <div class="h3-ln h3-x" id="h3-l5" style="top:380px;width:770px"></div>
+      <div class="h3-ln h3-x" id="h3-l6" style="top:424px;width:690px"></div>
+      <div class="h3-ln h3-x" id="h3-l7" style="top:468px;width:760px"></div>
+      <div class="h3-ln h3-x" id="h3-l8" style="top:512px;width:720px"></div>
+      <div class="h3-ln h3-x" id="h3-l9" style="top:556px;width:780px"></div>
+      <div class="h3-ln h3-x" id="h3-l10" style="top:600px;width:650px"></div>
+      <div id="h3-tbl"><div class="hd"></div><div class="hd"></div><div class="hd"></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+      <div id="h3-act">Next week: call our top 10 customers</div>
+    </div>
+    <div id="h3-wipe"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#h3-num", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.6)" }, 0.15);
+    tl.fromTo("#h3-title .h3-w", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, stagger: 0.08, ease: "power2.out" }, 0.3);
+    // draft 1 arrives: long
+    tl.fromTo("#h3-doc", { x: 120, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "expo.out" }, 0.4);
+    tl.fromTo(".h3-ln", { scaleX: 0 }, { scaleX: 1, duration: 0.4, stagger: 0.04, ease: "expo.out" }, 0.6);
+    // you: make it shorter
+    tl.fromTo("#h3-m1", { opacity: 0, scale: 0.85, transformOrigin: "left bottom" }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.5)" }, 1.8);
+    tl.to(".h3-x", { scaleX: 0, opacity: 0, duration: 0.35, stagger: { each: 0.04, from: "end" }, ease: "power3.in" }, 2.4);
+    tl.fromTo("#h3-vreel", { y: 0 }, { y: -64, duration: 0.3, ease: "power3.inOut" }, 2.7);
+    // you: add one action
+    tl.fromTo("#h3-m2", { opacity: 0, scale: 0.85, transformOrigin: "left bottom" }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.5)" }, 4.2);
+    tl.fromTo("#h3-tbl", { opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "power3.out" }, 4.75);
+    tl.fromTo("#h3-act", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 5.0);
+    tl.to("#h3-vreel", { y: -128, duration: 0.3, ease: "power3.inOut" }, 5.0);
+    // wipe down into paper
+    tl.fromTo("#h3-wipe", { yPercent: -100 }, { yPercent: 0, duration: 0.4, ease: "power3.in" }, 7.6);
+    window.__timelines["habit3"] = tl;
+  </script>
+</template>

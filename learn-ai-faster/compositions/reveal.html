@@ -1,0 +1,33 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #ffc930; overflow: hidden; color: #121417; font-family: "Inter", sans-serif; }
+    .rv-big { position: absolute; left: 120px; font-family: "Archivo Black", sans-serif; font-size: 230px; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
+    #rv-l1 { top: 150px; }
+    #rv-l2 { top: 390px; }
+    .rv-w { display: inline-block; }
+    #rv-sub { position: absolute; left: 128px; top: 720px; font-size: 84px; font-weight: 900; letter-spacing: -0.02em; white-space: nowrap; display: flex; align-items: baseline; gap: 0.28em; }
+    #rv-slot { display: inline-block; position: relative; width: 0.62em; margin-right: 0.24em; height: 1.15em; overflow: hidden; vertical-align: bottom; }
+    #rv-reel { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; }
+    #rv-reel span { height: 1.15em; line-height: 1.15em; }
+    #rv-wipe { position: absolute; inset: 0; background: #fafaf7; }
+  </style>
+  <div id="root" data-composition-id="reveal" data-width="1920" data-height="1080">
+    <div class="rv-big" id="rv-l1"><span class="rv-w">Learn</span> <span class="rv-w">AI</span></div>
+    <div class="rv-big" id="rv-l2"><span class="rv-w">faster</span></div>
+    <div id="rv-sub">
+      <span class="rv-s"><span id="rv-slot"><span id="rv-reel"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></span>habits.</span>
+      <span class="rv-s">One real task.</span>
+    </div>
+    <div id="rv-wipe"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#rv-l1 .rv-w, #rv-l2 .rv-w", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.12, ease: "power2.out" }, 0.15);
+    tl.fromTo(".rv-s", { opacity: 0 }, { opacity: 1, duration: 0.2, stagger: 0.9, ease: "power2.out" }, 1.1);
+    // slot machine 1 -> 5
+    tl.fromTo("#rv-reel", { yPercent: 0 }, { yPercent: -80, duration: 0.7, ease: "steps(4)" }, 1.2);
+    // wipe up into paper
+    tl.fromTo("#rv-wipe", { yPercent: 100 }, { yPercent: 0, duration: 0.4, ease: "power3.in" }, 4.1);
+    window.__timelines["reveal"] = tl;
+  </script>
+</template>

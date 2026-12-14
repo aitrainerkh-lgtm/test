@@ -1,0 +1,25 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #121417; overflow: hidden; color: #ffffff; font-family: "Inter", sans-serif; }
+    .cl-l { position: absolute; left: 120px; font-family: "Archivo Black", sans-serif; font-size: 150px; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
+    #cl-1 { top: 210px; }
+    #cl-2 { top: 390px; }
+    #cl-3 { top: 640px; color: #ffc930; }
+    .cl-w { display: inline-block; }
+    #cl-wipe { position: absolute; inset: 0; background: #fafaf7; clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
+  </style>
+  <div id="root" data-composition-id="claim" data-width="1920" data-height="1080">
+    <div class="cl-l" id="cl-1"><span class="cl-w">Learn</span> <span class="cl-w">AI</span> <span class="cl-w">on</span></div>
+    <div class="cl-l" id="cl-2"><span class="cl-w">your</span> <span class="cl-w">real</span> <span class="cl-w">work.</span></div>
+    <div class="cl-l" id="cl-3"><span class="cl-w">Every</span> <span class="cl-w">day.</span></div>
+    <div id="cl-wipe"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cl-1 .cl-w, #cl-2 .cl-w", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, stagger: 0.1, ease: "power2.out" }, 0.2);
+    tl.fromTo("#cl-3 .cl-w", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.14, ease: "power2.out" }, 1.5);
+    // slanted wipe into paper
+    tl.fromTo("#cl-wipe", { clipPath: "polygon(0% 0%, 0% 0%, -20% 100%, -20% 100%)" }, { clipPath: "polygon(0% 0%, 120% 0%, 100% 100%, -20% 100%)", duration: 0.42, ease: "power3.in" }, 4.06);
+    window.__timelines["claim"] = tl;
+  </script>
+</template>
